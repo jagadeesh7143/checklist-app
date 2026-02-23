@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckFlow – Your Beautiful Checklist</title>
+  <meta name="description" content="CheckFlow is a sleek, modern checklist app to help you stay organized and productive every day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CheckFlow</span>
+      </div>
+      <div class="header-stats">
+        <span id="stats-label" class="stats-label">0 of 0 done</span>
+        <div class="progress-ring-wrapper" title="Overall progress">
+          <svg class="progress-ring" width="40" height="40" viewBox="0 0 40 40">
+            <circle class="progress-ring__bg" cx="20" cy="20" r="16" />
+            <circle id="progress-ring-fill" class="progress-ring__fill" cx="20" cy="20" r="16" />
+          </svg>
+          <span id="progress-pct" class="progress-pct">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- List tabs -->
+    <nav class="list-nav" id="list-nav">
+      <!-- Tabs rendered by JS -->
+    </nav>
+
+    <!-- Main content -->
+    <main class="app-main">
+
+      <!-- Add item bar -->
+      <form class="add-bar" id="add-form" autocomplete="off">
+        <input
+          type="text"
+          id="new-item-input"
+          class="add-input"
+          placeholder="Add a new task…"
+          maxlength="200"
+        />
+        <button type="submit" class="add-btn" id="add-btn" aria-label="Add task">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-btn" data-filter="active" id="filter-active">Active</button>
+        <button class="filter-btn" data-filter="done" id="filter-done">Done</button>
+        <button class="clear-done-btn" id="clear-done-btn" title="Remove completed tasks">Clear done</button>
+      </div>
+
+      <!-- Task list -->
+      <ul class="task-list" id="task-list">
+        <!-- Tasks rendered by JS -->
+      </ul>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon">🎯</div>
+        <p class="empty-title">All clear!</p>
+        <p class="empty-sub">Add a task above to get started.</p>
+      </div>
+
+    </main>
+
+    <!-- New list button -->
+    <button class="new-list-btn" id="new-list-btn" title="Create new list">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      New list
+    </button>
+
+  </div>
+
+  <!-- Rename list modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 class="modal-title" id="modal-title">List name</h2>
+      <input type="text" id="modal-input" class="modal-input" maxlength="40" placeholder="Enter list name…" />
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="modal-cancel">Cancel</button>
+        <button class="modal-btn confirm" id="modal-confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
